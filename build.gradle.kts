@@ -4,9 +4,26 @@ plugins {
     id("org.openjfx.javafxplugin") version "0.1.0"
     id("idea")
     id ("com.gradleup.shadow") version "9.3.0"
+    id("maven-publish")
 }
 group = "xyz.razier"
 version = "1"
+
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            from(components["java"])
+
+            groupId = "xyz.razier"
+            artifactId = "Ra_Implementation"
+            version = "1.0.0"
+        }
+    }
+
+    repositories {
+        mavenLocal()  // 发布到本地Maven仓库（~/.m2/repository）
+    }
+}
 
 java {
     toolchain {
